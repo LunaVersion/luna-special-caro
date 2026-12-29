@@ -1674,70 +1674,57 @@
     });
 
     canvas.addEventListener('pointermove', (e) => {
-      if (pointerState.pointers.size === 0) {
-        const nextHover = screenToCell(e.clientX, e.clientY);
-        const changed = !hoverCell || hoverCell.r !== nextHover.r || hoverCell.c !== nextHover.c;
-        hoverCell = nextHover;
-        if (changed) drawBoard();
+      if (pointerState.pointers.size === 0 || !pointerState.pointers.has(e.pointerId)) {
         return;
       }
-
-      if (!pointerState.pointers.has(e.pointerId)) return;
       pointerState.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-
+    
       if (pointerState.pointers.size === 2) {
         const pts = Array.from(pointerState.pointers.values());
         const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
         if (pointerState.lastPinchDist && dist > 0) {
           const rect = canvas.getBoundingClientRect();
-          zoomAt(dist / pointerState.lastPinchDist, (pts[0].x + pts[1].x) / 2 - rect.left, (pts[0].y + pts[1].y) / 2 - rect.top);
+          zoomAt(
+            dist / pointerState.lastPinchDist,
+            (pts[0].x + pts[1].x) / 2 - rect.left,
+            (pts[0].y + pts[1].y) / 2 - rect.top
+          );
         }
         pointerState.lastPinchDist = dist;
         pointerState.movedDist = 999;
         return;
       }
-
+    
       if (!pointerState.active) return;
       const dx = e.clientX - pointerState.lastX;
       const dy = e.clientY - pointerState.lastY;
       pointerState.movedDist += Math.hypot(dx, dy);
       pointerState.lastX = e.clientX;
       pointerState.lastY = e.clientY;
-
+    
       if (pointerState.movedDist >= 8) {
         canvas.classList.add('is-dragging');
-        hoverCell = null;
       }
-
+    
       view.offsetX += dx;
       view.offsetY += dy;
       drawBoard();
     });
-
-    canvas.addEventListener('pointerleave', () => {
-      if (pointerState.pointers.size === 0 && hoverCell) {
-        hoverCell = null;
-        drawBoard();
-      }
-    });
-
+    
     function handlePointerEnd(e) {
       const wasSingle = pointerState.pointers.size === 1;
       pointerState.pointers.delete(e.pointerId);
       canvas.classList.remove('is-dragging');
-
+    
       if (pointerState.pointers.size < 2) {
         pointerState.lastPinchDist = null;
       }
-
+    
       if (wasSingle && pointerState.active) {
         pointerState.active = false;
         if (pointerState.movedDist < 8) {
           const { r, c } = screenToCell(e.clientX, e.clientY);
           placeMove(r, c);
-        } else {
-          hoverCell = null;
-          drawBoard();
         }
       }
     }
