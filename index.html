@@ -28,7 +28,6 @@
       color: #0f172a;
     }
 
-    /* Nền pastel nhẹ cho Sảnh chờ & Phòng chờ */
     .luna-bg {
       background:
         radial-gradient(circle at 12% 18%, rgba(230, 57, 70, 0.08), transparent 40%),
@@ -38,7 +37,6 @@
         #f8fafc;
     }
 
-    /* Bàn cờ Canvas 30x30 nền trắng sạch, dùng system cursor pointer để hotspot chuẩn xác */
     #caroCanvas {
       display: block;
       width: 100%;
@@ -52,7 +50,6 @@
       cursor: grabbing;
     }
 
-    /* Hiệu ứng vòng tròn đếm ngược quanh avatar */
     .progress-ring-circle {
       transition: stroke-dashoffset 0.1s linear, stroke 0.2s ease;
       transform: rotate(-90deg);
@@ -100,7 +97,6 @@
   <!-- ==================== MÀN HÌNH 1: SẢNH CHỜ (LOBBY) ==================== -->
   <div id="lobbyScreen" class="h-full w-full luna-bg flex items-center justify-center p-3 sm:p-6 overflow-y-auto lobby-scroll">
     <div class="w-full max-w-md bg-white/95 backdrop-blur-sm rounded-[2rem] shadow-2xl shadow-slate-300/50 border border-slate-200/80 p-6 sm:p-8 my-auto">
-      <!-- Tiêu đề -->
       <div class="text-center mb-6">
         <div class="inline-flex items-center justify-center gap-2 mb-3">
           <span class="w-9 h-9 rounded-xl flex items-center justify-center text-lg font-bold shadow-sm border border-rose-100 bg-rose-50" style="color:#E63946;" title="Cơ">♥</span>
@@ -116,7 +112,6 @@
         </p>
       </div>
 
-      <!-- Chọn Avatar ngẫu nhiên + Nhập tên hiển thị -->
       <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-slate-50/90 border border-slate-200/80 mb-4 shadow-inner">
         <div class="relative shrink-0">
           <div
@@ -145,7 +140,6 @@
         </div>
       </div>
 
-      <!-- Chọn số người tối đa trong phòng -->
       <div class="mb-5">
         <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">
           Số người tối đa trong phòng
@@ -163,7 +157,6 @@
         </div>
       </div>
 
-      <!-- Nút Tạo phòng mới -->
       <button
         type="button"
         id="createRoomBtn"
@@ -172,14 +165,12 @@
         <span>Tạo phòng mới</span>
       </button>
 
-      <!-- Phân cách -->
       <div class="flex items-center gap-3 my-4 py-1">
         <div class="flex-1 h-px bg-slate-200"></div>
         <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">hoặc vào phòng</span>
         <div class="flex-1 h-px bg-slate-200"></div>
       </div>
 
-      <!-- Ô nhập mã phòng + Nút Vào phòng -->
       <div class="flex gap-2">
         <input
           id="joinCodeInput"
@@ -197,7 +188,6 @@
         </button>
       </div>
 
-      <!-- Dòng trạng thái kết nối Firebase -->
       <p id="lobbyNotice" class="text-xs text-center text-slate-400 mt-4 min-h-[18px] font-medium">
         Đang kết nối máy chủ Firebase...
       </p>
@@ -224,7 +214,6 @@
         </button>
       </div>
 
-      <!-- Hộp mã phòng + Sao chép mã / Sao chép link mời -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-slate-900 text-white shadow-lg shadow-slate-900/15 mb-5">
         <div>
           <div class="text-[10px] font-bold uppercase tracking-[0.15em] text-slate-400">Mã phòng</div>
@@ -248,7 +237,6 @@
         </div>
       </div>
 
-      <!-- Danh sách ghế ngồi (tối đa 4 ghế cân đối) -->
       <div class="mb-5">
         <div class="flex items-center justify-between gap-2 mb-2.5">
           <span class="text-xs font-bold uppercase tracking-wider text-slate-500">
@@ -262,12 +250,9 @@
             + Giả lập thêm bạn (Test)
           </button>
         </div>
-        <div id="waitingSeatsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <!-- Render động ghế ngồi -->
-        </div>
+        <div id="waitingSeatsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
       </div>
 
-      <!-- Nút Bắt đầu dành cho Host / Thông báo chờ cho khách -->
       <div id="hostActionWrap">
         <button
           type="button"
@@ -290,7 +275,6 @@
 
   <!-- ==================== MÀN HÌNH 3: MÀN HÌNH CHƠI (GAME SCREEN) ==================== -->
   <div id="gameScreen" class="hidden h-full w-full flex flex-col bg-slate-100 overflow-hidden">
-    <!-- Thanh tiêu đề trên cùng -->
     <header class="shrink-0 bg-white/95 backdrop-blur-sm border-b border-slate-200/90 px-3 sm:px-4 py-2 flex items-center justify-between gap-2 z-20">
       <div class="flex items-center gap-2 min-w-0">
         <span class="hidden sm:inline-flex items-center gap-0.5 text-sm font-bold select-none shrink-0">
@@ -310,7 +294,6 @@
         </span>
       </div>
 
-      <!-- Nút Bỏ lượt (chỉ người đang đến lượt mới bấm được) & Rời phòng -->
       <div class="flex items-center gap-1.5 shrink-0">
         <button
           type="button"
@@ -331,18 +314,13 @@
       </div>
     </header>
 
-    <!-- Thanh trạng thái người chơi (2-4 người) -->
     <section class="shrink-0 bg-slate-100/95 border-b border-slate-200/80 px-2 sm:px-4 py-2 z-10">
-      <div id="playersGrid" class="max-w-6xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-2">
-        <!-- Render động -->
-      </div>
+      <div id="playersGrid" class="max-w-6xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
     </section>
 
-    <!-- Khu vực bàn cờ Canvas 30x30 nền trắng -->
     <main class="relative flex-1 min-h-0 w-full bg-white overflow-hidden">
       <canvas id="caroCanvas"></canvas>
 
-      <!-- Banner thông báo người thắng + đếm ngược 5 giây -->
       <div
         id="winBanner"
         class="hidden win-banner-anim absolute top-4 left-1/2 -translate-x-1/2 z-30 bg-white/95 backdrop-blur-md border-2 rounded-2xl shadow-2xl px-5 py-3 flex items-center gap-3.5 pointer-events-none"
@@ -354,7 +332,6 @@
         </div>
       </div>
 
-      <!-- Cụm nút nổi Zoom +, Zoom -, Về nước vừa đi, Căn giữa -->
       <div class="absolute bottom-3.5 right-3.5 sm:bottom-4 sm:right-4 z-20 flex flex-col gap-1.5 bg-white/85 backdrop-blur-sm p-1.5 rounded-full border border-slate-200/80 shadow-lg">
         <button
           type="button"
@@ -387,33 +364,28 @@
           class="w-9 h-9 rounded-full bg-white border border-slate-200/80 flex items-center justify-center text-slate-800 font-bold text-lg hover:bg-slate-50 active:scale-95 transition cursor-pointer"
           title="Phóng to"
           aria-label="Phóng to"
-        >
-          +
-        </button>
+        >+</button>
         <button
           type="button"
           id="zoomOutBtn"
           class="w-9 h-9 rounded-full bg-white border border-slate-200/80 flex items-center justify-center text-slate-800 font-bold text-lg hover:bg-slate-50 active:scale-95 transition cursor-pointer"
           title="Thu nhỏ"
           aria-label="Thu nhỏ"
-        >
-          −
-        </button>
+        >−</button>
       </div>
 
-      <!-- Gợi ý thao tác -->
       <div class="hidden sm:block absolute bottom-3.5 left-3.5 z-10 pointer-events-none text-[11px] font-semibold text-slate-500 bg-white/90 backdrop-blur-[2px] px-3 py-1.5 rounded-full border border-slate-200/80 shadow-sm">
         Di chuột xem trước ô • Cuộn để Zoom • Kéo để lướt
       </div>
     </main>
   </div>
 
-  <!-- ==================== FIREBASE v10.12.2 ES MODULE (JSON.stringify 30x30) ==================== -->
+  <!-- ==================== FIREBASE v10.12.2 + TRANSACTION ==================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
-      getFirestore, doc, setDoc, getDoc, updateDoc, onSnapshot, serverTimestamp
+      getFirestore, doc, setDoc, getDoc, updateDoc, onSnapshot, runTransaction, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -498,6 +470,18 @@
       async updateRoom(code, patch) {
         await updateDoc(this.roomRef(code), serializeRoom(patch));
       },
+      async runTransaction(code, mutator) {
+        const ref = this.roomRef(code);
+        return await runTransaction(db, async (tx) => {
+          const snap = await tx.get(ref);
+          if (!snap.exists()) return null;
+          const current = deserializeRoom(snap.data());
+          const next = mutator(current);
+          if (!next) return null;
+          tx.set(ref, serializeRoom(next));
+          return next;
+        });
+      },
       subscribe(code, onData, onError) {
         this.unsubscribe();
         activeUnsubscribe = onSnapshot(
@@ -524,14 +508,12 @@
 
   <!-- ==================== LOGIC GAME LUNA SPECIAL CARO 30x30 ==================== -->
   <script>
-    // Cấu hình luật chơi
     const BOARD_SIZE = 30;
     const WIN_LENGTH = 5;
-    const TURN_DURATION = 20; // giây mỗi lượt
-    const NEXT_ROUND_SECONDS = 5; // đếm ngược 5 giây sang ván mới
+    const TURN_DURATION = 20;
+    const NEXT_ROUND_SECONDS = 5;
     const CELL_BASE = 40;
 
-    // 4 quân bài cố định với màu sắc tương phản rõ
     const SUITS = [
       { key: 'heart',   symbol: '♥', name: 'Cơ',   color: '#E63946', softBg: 'rgba(230, 57, 70, 0.12)', hoverBg: 'rgba(230, 57, 70, 0.16)', glow: '0 0 12px rgba(230, 57, 70, 0.35)' },
       { key: 'diamond', symbol: '♦', name: 'Rô',   color: '#E76F51', softBg: 'rgba(231, 111, 81, 0.12)', hoverBg: 'rgba(231, 111, 81, 0.17)', glow: '0 0 12px rgba(231, 111, 81, 0.35)' },
@@ -554,24 +536,26 @@
 
     const MOCK_NAMES = ['Minh Anh', 'Gia Huy', 'Khánh Linh', 'Tuấn Kiệt'];
 
-    // Trạng thái người dùng & phòng
     let myId = 'local_' + Math.random().toString(36).slice(2, 9);
     let myAvatar = ANIMAL_AVATARS[Math.floor(Math.random() * ANIMAL_AVATARS.length)];
     let selectedMaxPlayers = 4;
     let isCloudRoom = false;
+    let isCommittingMove = false;
+    let isStartingNextRound = false;
 
     let roomState = {
       code: '',
       hostId: null,
       maxPlayers: 4,
-      status: 'waiting', // 'waiting' | 'playing' | 'round_end'
+      status: 'waiting',
       players: [],
       board: [],
       firstPlayerIndex: 0,
       currentTurnIndex: 0,
       lastMove: null,
       winningCells: [],
-      turnStartedAt: 0
+      turnStartedAt: 0,
+      roundEndAt: 0
     };
 
     let board = [];
@@ -587,7 +571,6 @@
     let nextRoundInterval = null;
     let nextRoundCountdown = NEXT_ROUND_SECONDS;
 
-    // Trạng thái Pan/Zoom Canvas
     const view = {
       width: 800,
       height: 600,
@@ -609,7 +592,6 @@
       lastPinchDist: null
     };
 
-    // Tham chiếu DOM
     const lobbyScreen = document.getElementById('lobbyScreen');
     const waitingScreen = document.getElementById('waitingScreen');
     const gameScreen = document.getElementById('gameScreen');
@@ -652,7 +634,15 @@
     const zoomInBtn = document.getElementById('zoomInBtn');
     const zoomOutBtn = document.getElementById('zoomOutBtn');
 
-    // ==================== TIỆN ÍCH ====================
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     function createEmptyBoard() {
       return Array.from({ length: BOARD_SIZE }, () => Array(BOARD_SIZE).fill(null));
     }
@@ -722,30 +712,29 @@
       }
     }
 
-    // Kiểm tra quyền điều khiển lượt hiện tại (cho nút Bỏ lượt & đặt quân)
     function canControlCurrentTurn() {
       if (isRoundEnding || players.length === 0) return false;
       const activePlayer = players[currentTurnIndex];
       if (!activePlayer) return false;
-      // Chế độ local (không online): cho phép 2 người chơi luân phiên trên 1 máy
       if (!isCloudRoom) return true;
-      // Chế độ online: chỉ người đang đến lượt mới bấm được; chủ phòng được bỏ lượt thay bạn giả lập khi test
       if (activePlayer.id === myId) return true;
       if (activePlayer.isBot && roomState.hostId === myId) return true;
       return false;
     }
 
+    function isFallbackLeader() {
+      if (!isCloudRoom) return true;
+      if (roomState.hostId === myId) return true;
+      const playing = roomState.players || [];
+      return playing.length > 0 && playing[0].id === myId;
+    }
+
     function updateSkipButtonState() {
       const canAct = canControlCurrentTurn();
       skipTurnBtn.disabled = !canAct;
-      if (canAct) {
-        skipTurnBtn.title = 'Bỏ lượt hiện tại';
-      } else {
-        skipTurnBtn.title = 'Chỉ người đang đến lượt mới có thể bỏ lượt';
-      }
+      skipTurnBtn.title = canAct ? 'Bỏ lượt hiện tại' : 'Chỉ người đang đến lượt mới có thể bỏ lượt';
     }
 
-    // Lắng nghe trạng thái kết nối Firebase
     window.addEventListener('luna-cloud-status', (e) => {
       if (e.detail?.ok) {
         showLobbyNotice('Đã sẵn sàng chơi trực tuyến (Firebase đã kết nối).', false, true);
@@ -754,7 +743,6 @@
       }
     });
 
-    // Chọn số người tối đa (2, 3, 4)
     document.querySelectorAll('.max-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         selectedMaxPlayers = parseInt(btn.dataset.max, 10) || 4;
@@ -767,7 +755,6 @@
       });
     });
 
-    // ==================== ĐỒNG BỘ FIREBASE ====================
     async function syncRoomToCloud() {
       if (!isCloudRoom || !window.__lunaCloud?.enabled || !roomState.code) return;
       try {
@@ -784,10 +771,10 @@
       board = Array.isArray(data.board) && data.board.length === BOARD_SIZE ? data.board : createEmptyBoard();
       lastMove = data.lastMove || null;
       winningCells = Array.isArray(data.winningCells) ? data.winningCells : [];
-      currentTurnIndex = data.currentTurnIndex || 0;
 
       const playingList = (data.players || []).filter(p => p.status !== 'waiting');
       players = assignSuits(playingList);
+      currentTurnIndex = players.length > 0 ? ((data.currentTurnIndex || 0) % players.length) : 0;
 
       if (data.status === 'waiting') {
         stopAllTimers();
@@ -816,7 +803,7 @@
       if (isRoundEnding) {
         stopTurnTimerOnly();
         const winner = players[lastMove?.playerIndex];
-        if (winner) showWinBanner(winner, false);
+        if (winner) showWinBanner(winner, data.roundEndAt || (Date.now() + NEXT_ROUND_SECONDS * 1000));
       } else {
         hideWinBanner();
         if (nextRoundInterval) {
@@ -827,10 +814,9 @@
       }
     }
 
-    // ==================== PHÒNG CHỜ ====================
     function renderWaitingLobby() {
       const maxP = roomState.maxPlayers || 4;
-      waitingRoomCode.textContent = roomState.code;
+      waitingRoomCode.textContent = escapeHtml(roomState.code);
       waitingCountText.textContent = roomState.players.length;
       waitingMaxText.textContent = maxP;
 
@@ -854,16 +840,19 @@
 
         if (p) {
           const isSeatHost = p.id === roomState.hostId;
+          const safeName = escapeHtml(p.name);
+          const safeEmoji = escapeHtml(p.avatar?.emoji || '🐱');
+          const safeBg = escapeHtml(p.avatar?.bg || '#FFE4E6');
           seat.className = 'rounded-2xl border-2 p-3 flex items-center gap-2.5 bg-white shadow-sm';
           seat.style.borderColor = suit.color;
           seat.innerHTML = `
-            <div class="w-11 h-11 rounded-full flex items-center justify-center text-2xl shrink-0 border border-white shadow-inner" style="background-color:${p.avatar.bg};">
-              ${p.avatar.emoji}
+            <div class="w-11 h-11 rounded-full flex items-center justify-center text-2xl shrink-0 border border-white shadow-inner" style="background-color:${safeBg};">
+              ${safeEmoji}
             </div>
             <div class="flex-1 min-w-0">
               <div class="flex items-center gap-1">
                 <span class="text-sm font-extrabold" style="color:${suit.color};">${suit.symbol}</span>
-                <span class="text-xs font-bold text-slate-900 truncate">${p.name}</span>
+                <span class="text-xs font-bold text-slate-900 truncate">${safeName}</span>
                 ${isSeatHost ? '<span class="text-xs shrink-0" title="Chủ phòng">👑</span>' : ''}
               </div>
               <div class="text-[11px] font-medium text-slate-400">
@@ -887,7 +876,6 @@
       }
     }
 
-    // ==================== SỰ KIỆN SẢNH CHỜ & PHÒNG CHỜ ====================
     rerollMyAvatarBtn.addEventListener('click', () => {
       myAvatar = getRandomAvatar(myAvatar.emoji);
       renderMyAvatarPreview();
@@ -929,7 +917,8 @@
         currentTurnIndex: 0,
         lastMove: null,
         winningCells: [],
-        turnStartedAt: Date.now()
+        turnStartedAt: Date.now(),
+        roundEndAt: 0
       };
 
       board = roomState.board;
@@ -948,8 +937,8 @@
       renderWaitingLobby();
     });
 
-    joinRoomBtn.addEventListener('click', async () => {
-      const code = joinCodeInput.value.trim().toUpperCase();
+    async function joinRoomByCode(rawCode, autoJoin = false) {
+      const code = String(rawCode || '').trim().toUpperCase();
       if (!code || code.length < 4) {
         showLobbyNotice('Vui lòng nhập mã phòng hợp lệ.', true);
         return;
@@ -962,7 +951,9 @@
       }
 
       if (!window.__lunaCloud?.enabled) {
-        showLobbyNotice('Chưa kết nối được Firebase. Hãy bấm "Tạo phòng mới" và dùng giả lập bạn để test.', true);
+        if (!autoJoin) {
+          showLobbyNotice('Chưa kết nối được Firebase. Hãy bấm "Tạo phòng mới" và dùng giả lập bạn để test.', true);
+        }
         return;
       }
 
@@ -1005,7 +996,9 @@
         console.error(err);
         showLobbyNotice('Không thể vào phòng lúc này. Vui lòng kiểm tra Firestore Rules.', true);
       }
-    });
+    }
+
+    joinRoomBtn.addEventListener('click', () => joinRoomByCode(joinCodeInput.value, false));
 
     copyRoomCodeBtn.addEventListener('click', () => {
       copyTextFallback(roomState.code);
@@ -1055,6 +1048,7 @@
       roomState.lastMove = null;
       roomState.winningCells = [];
       roomState.turnStartedAt = Date.now();
+      roomState.roundEndAt = 0;
 
       board = roomState.board;
       players = assignSuits(roomState.players);
@@ -1088,7 +1082,6 @@
     leaveWaitingBtn.addEventListener('click', handleLeaveRoom);
     leaveRoomBtn.addEventListener('click', handleLeaveRoom);
 
-    // ==================== RENDER THẺ NGƯỜI CHƠI ====================
     const RING_RADIUS = 22;
     const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 
@@ -1128,18 +1121,18 @@
           </svg>
           <div
             class="w-9 h-9 rounded-full flex items-center justify-center text-xl shadow-inner border border-white/80 select-none"
-            style="background-color: ${p.avatar.bg};"
-            title="${p.avatar.label}"
+            style="background-color: ${escapeHtml(p.avatar.bg)};"
+            title="${escapeHtml(p.avatar.label)}"
           >
-            ${p.avatar.emoji}
+            ${escapeHtml(p.avatar.emoji)}
           </div>
         `;
 
         const statsRow = document.createElement('div');
         statsRow.className = 'flex items-center justify-between gap-2 mt-1 px-1.5 py-0.5 rounded-full bg-slate-100/90 text-[10px] font-extrabold leading-none';
         statsRow.innerHTML = `
-          <span class="text-amber-600" title="Điểm">★${p.score || 0}</span>
-          <span class="text-orange-600" title="Chuỗi thắng tốt nhất">🔥${p.displayStreak || 0}</span>
+          <span class="text-amber-600" title="Điểm">★${Number(p.score || 0)}</span>
+          <span class="text-orange-600" title="Chuỗi thắng tốt nhất">🔥${Number(p.displayStreak || 0)}</span>
         `;
 
         leftCol.appendChild(ringWrap);
@@ -1204,7 +1197,6 @@
       });
     }
 
-    // ==================== LOGIC VÁN ĐẤU & HẾT GIỜ 20S ====================
     function stopTurnTimerOnly() {
       if (timerInterval) {
         clearInterval(timerInterval);
@@ -1234,59 +1226,27 @@
 
         if (turnRemaining <= 0) {
           stopTurnTimerOnly();
-          if (canControlCurrentTurn()) {
+          if (canControlCurrentTurn() || (isCloudRoom && roomState.hostId === myId)) {
             advanceTurn();
           }
         }
       }, 100);
     }
 
-    async function advanceTurn() {
-      if (isRoundEnding || players.length === 0) return;
-      currentTurnIndex = (currentTurnIndex + 1) % players.length;
-      roomState.currentTurnIndex = currentTurnIndex;
-      roomState.turnStartedAt = Date.now();
-      renderPlayerCards();
-      updateSkipButtonState();
-      startTurnTimerFromTimestamp(roomState.turnStartedAt);
-      drawBoard();
-      await syncRoomToCloud();
-    }
-
-    async function placeMove(r, c) {
-      if (!canControlCurrentTurn()) return false;
-      if (isRoundEnding || !Array.isArray(board) || !board[r]) return false;
-      if (r < 0 || r >= BOARD_SIZE || c < 0 || c >= BOARD_SIZE) return false;
-      if (board[r][c] !== null) return false;
-
-      board[r][c] = currentTurnIndex;
-      roomState.board = board;
-      lastMove = { r, c, playerIndex: currentTurnIndex };
-      roomState.lastMove = lastMove;
-
-      const winLine = checkWin(r, c, currentTurnIndex);
-      if (winLine) {
-        await handleWin(currentTurnIndex, winLine);
-      } else {
-        await advanceTurn();
-      }
-      return true;
-    }
-
-    function checkWin(r, c, playerIdx) {
+    function checkWinOnBoard(targetBoard, r, c, playerIdx) {
       const directions = [[0, 1], [1, 0], [1, 1], [1, -1]];
       for (const [dr, dc] of directions) {
         const line = [{ r, c }];
         for (let step = 1; step < WIN_LENGTH; step++) {
           const nr = r + dr * step, nc = c + dc * step;
           if (nr < 0 || nr >= BOARD_SIZE || nc < 0 || nc >= BOARD_SIZE) break;
-          if (board[nr][nc] !== playerIdx) break;
+          if (targetBoard[nr][nc] !== playerIdx) break;
           line.push({ r: nr, c: nc });
         }
         for (let step = 1; step < WIN_LENGTH; step++) {
           const nr = r - dr * step, nc = c - dc * step;
           if (nr < 0 || nr >= BOARD_SIZE || nc < 0 || nc >= BOARD_SIZE) break;
-          if (board[nr][nc] !== playerIdx) break;
+          if (targetBoard[nr][nc] !== playerIdx) break;
           line.push({ r: nr, c: nc });
         }
         if (line.length >= WIN_LENGTH) return line;
@@ -1294,32 +1254,140 @@
       return null;
     }
 
-    async function handleWin(winnerIdx, winLine) {
-      isRoundEnding = true;
-      winningCells = winLine;
-      roomState.status = 'round_end';
-      roomState.winningCells = winLine;
-      stopTurnTimerOnly();
-
-      const winnerId = players[winnerIdx]?.id;
-      roomState.players = roomState.players.map((p) => {
-        if (p.id === winnerId) {
-          const nextStreak = (p.currentStreak || 0) + 1;
-          const bestStreak = Math.max(p.displayStreak || 0, nextStreak);
-          return { ...p, score: (p.score || 0) + 1, currentStreak: nextStreak, displayStreak: bestStreak };
+    async function advanceTurn() {
+      if (isRoundEnding || players.length === 0 || isCommittingMove) return;
+      isCommittingMove = true;
+      try {
+        if (isCloudRoom && window.__lunaCloud?.enabled) {
+          const updated = await window.__lunaCloud.runTransaction(roomState.code, (state) => {
+            if (state.status !== 'playing') return null;
+            const active = (state.players || []).filter(p => p.status !== 'waiting');
+            if (!active.length) return null;
+            return {
+              ...state,
+              currentTurnIndex: ((state.currentTurnIndex || 0) + 1) % active.length,
+              turnStartedAt: Date.now()
+            };
+          });
+          if (updated) applyRoomSnapshot(updated);
+          return;
         }
-        return { ...p, currentStreak: 0 };
-      });
-      players = assignSuits(roomState.players.filter(p => p.status !== 'waiting'));
 
-      renderPlayerCards();
-      updateSkipButtonState();
-      drawBoard();
-      showWinBanner(players[winnerIdx], true);
-      await syncRoomToCloud();
+        currentTurnIndex = (currentTurnIndex + 1) % players.length;
+        roomState.currentTurnIndex = currentTurnIndex;
+        roomState.turnStartedAt = Date.now();
+        renderPlayerCards();
+        updateSkipButtonState();
+        startTurnTimerFromTimestamp(roomState.turnStartedAt);
+        drawBoard();
+      } finally {
+        isCommittingMove = false;
+      }
     }
 
-    function showWinBanner(winner, shouldStartCountdown = true) {
+    async function placeMove(r, c) {
+      if (!canControlCurrentTurn() || isCommittingMove) return false;
+      if (isRoundEnding || !Array.isArray(board) || !board[r]) return false;
+      if (r < 0 || r >= BOARD_SIZE || c < 0 || c >= BOARD_SIZE) return false;
+      if (board[r][c] !== null) return false;
+
+      isCommittingMove = true;
+      try {
+        if (isCloudRoom && window.__lunaCloud?.enabled) {
+          const updated = await window.__lunaCloud.runTransaction(roomState.code, (state) => {
+            if (state.status !== 'playing') return null;
+            const playing = (state.players || []).filter(p => p.status !== 'waiting');
+            const turnIdx = (state.currentTurnIndex || 0) % Math.max(1, playing.length);
+            const activePlayer = playing[turnIdx];
+            if (!activePlayer) return null;
+            const allowed = activePlayer.id === myId || (activePlayer.isBot && state.hostId === myId);
+            if (!allowed) return null;
+
+            const nextBoard = Array.isArray(state.board) ? state.board.map(row => [...row]) : createEmptyBoard();
+            if (nextBoard[r][c] !== null) return null;
+
+            nextBoard[r][c] = turnIdx;
+            const nextLastMove = { r, c, playerIndex: turnIdx };
+            const winLine = checkWinOnBoard(nextBoard, r, c, turnIdx);
+
+            if (winLine) {
+              const winnerId = activePlayer.id;
+              const nextPlayers = (state.players || []).map((p) => {
+                if (p.id === winnerId) {
+                  const nextStreak = (p.currentStreak || 0) + 1;
+                  return {
+                    ...p,
+                    score: (p.score || 0) + 1,
+                    currentStreak: nextStreak,
+                    displayStreak: Math.max(p.displayStreak || 0, nextStreak)
+                  };
+                }
+                return { ...p, currentStreak: 0 };
+              });
+              return {
+                ...state,
+                board: nextBoard,
+                players: nextPlayers,
+                lastMove: nextLastMove,
+                winningCells: winLine,
+                status: 'round_end',
+                roundEndAt: Date.now() + NEXT_ROUND_SECONDS * 1000
+              };
+            }
+
+            return {
+              ...state,
+              board: nextBoard,
+              lastMove: nextLastMove,
+              currentTurnIndex: (turnIdx + 1) % playing.length,
+              turnStartedAt: Date.now()
+            };
+          });
+          if (updated) applyRoomSnapshot(updated);
+          return true;
+        }
+
+        board[r][c] = currentTurnIndex;
+        roomState.board = board;
+        lastMove = { r, c, playerIndex: currentTurnIndex };
+        roomState.lastMove = lastMove;
+
+        const winLine = checkWinOnBoard(board, r, c, currentTurnIndex);
+        if (winLine) {
+          const winnerId = players[currentTurnIndex]?.id;
+          roomState.status = 'round_end';
+          roomState.winningCells = winLine;
+          roomState.roundEndAt = Date.now() + NEXT_ROUND_SECONDS * 1000;
+          roomState.players = roomState.players.map((p) => {
+            if (p.id === winnerId) {
+              const nextStreak = (p.currentStreak || 0) + 1;
+              return {
+                ...p,
+                score: (p.score || 0) + 1,
+                currentStreak: nextStreak,
+                displayStreak: Math.max(p.displayStreak || 0, nextStreak)
+              };
+            }
+            return { ...p, currentStreak: 0 };
+          });
+          players = assignSuits(roomState.players.filter(p => p.status !== 'waiting'));
+          winningCells = winLine;
+          isRoundEnding = true;
+          stopTurnTimerOnly();
+          renderPlayerCards();
+          updateSkipButtonState();
+          drawBoard();
+          showWinBanner(players[lastMove.playerIndex], roomState.roundEndAt);
+        } else {
+          await advanceTurn();
+        }
+        return true;
+      } finally {
+        isCommittingMove = false;
+      }
+    }
+
+    function showWinBanner(winner, roundEndAt) {
       if (!winner) return;
       winBannerEmoji.textContent = winner.avatar.emoji;
       winBannerTitle.textContent = `${winner.suit.symbol} ${winner.name} thắng!`;
@@ -1327,52 +1395,81 @@
       winBanner.style.borderColor = winner.suit.color;
       winBanner.classList.remove('hidden');
 
-      if (!shouldStartCountdown && nextRoundInterval) return;
-
-      nextRoundCountdown = NEXT_ROUND_SECONDS;
-      winBannerSub.textContent = `+1 điểm (Chuỗi 🔥 ${winner.displayStreak}) • Ván mới sau ${nextRoundCountdown}s...`;
-
       if (nextRoundInterval) clearInterval(nextRoundInterval);
+
+      const updateCountdownText = () => {
+        const sec = Math.max(0, Math.ceil(((roundEndAt || Date.now()) - Date.now()) / 1000));
+        winBannerSub.textContent = `+1 điểm (Chuỗi 🔥 ${winner.displayStreak || 0}) • Ván mới sau ${sec}s...`;
+        return sec;
+      };
+
+      updateCountdownText();
       nextRoundInterval = setInterval(async () => {
-        nextRoundCountdown -= 1;
-        if (nextRoundCountdown > 0) {
-          winBannerSub.textContent = `+1 điểm (Chuỗi 🔥 ${winner.displayStreak}) • Ván mới sau ${nextRoundCountdown}s...`;
-        } else {
+        const sec = updateCountdownText();
+        if (sec <= 0) {
           clearInterval(nextRoundInterval);
           nextRoundInterval = null;
-          // Chủ phòng (hoặc máy local) kích hoạt ván mới
-          if (!isCloudRoom || roomState.hostId === myId) {
+          if (isFallbackLeader()) {
             await startNextRound();
           }
         }
-      }, 1000);
+      }, 250);
     }
 
     async function startNextRound() {
-      const maxP = roomState.maxPlayers || 4;
-      roomState.players = roomState.players.slice(0, maxP).map(p => ({ ...p, status: 'playing' }));
-      roomState.firstPlayerIndex = (roomState.firstPlayerIndex + 1) % Math.max(1, roomState.players.length);
-      roomState.currentTurnIndex = roomState.firstPlayerIndex;
-      roomState.board = createEmptyBoard();
-      roomState.lastMove = null;
-      roomState.winningCells = [];
-      roomState.status = 'playing';
-      roomState.turnStartedAt = Date.now();
+      if (isStartingNextRound) return;
+      isStartingNextRound = true;
+      try {
+        if (isCloudRoom && window.__lunaCloud?.enabled) {
+          const updated = await window.__lunaCloud.runTransaction(roomState.code, (state) => {
+            if (state.status !== 'round_end') return null;
+            const maxP = state.maxPlayers || 4;
+            const nextPlayers = (state.players || []).slice(0, maxP).map(p => ({ ...p, status: 'playing' }));
+            const nextFirst = ((state.firstPlayerIndex || 0) + 1) % Math.max(1, nextPlayers.length);
+            return {
+              ...state,
+              players: nextPlayers,
+              firstPlayerIndex: nextFirst,
+              currentTurnIndex: nextFirst,
+              board: createEmptyBoard(),
+              lastMove: null,
+              winningCells: [],
+              status: 'playing',
+              turnStartedAt: Date.now(),
+              roundEndAt: 0
+            };
+          });
+          if (updated) applyRoomSnapshot(updated);
+          return;
+        }
 
-      board = roomState.board;
-      players = assignSuits(roomState.players);
-      currentTurnIndex = roomState.currentTurnIndex;
-      lastMove = null;
-      winningCells = [];
-      isRoundEnding = false;
+        const maxP = roomState.maxPlayers || 4;
+        roomState.players = roomState.players.slice(0, maxP).map(p => ({ ...p, status: 'playing' }));
+        roomState.firstPlayerIndex = (roomState.firstPlayerIndex + 1) % Math.max(1, roomState.players.length);
+        roomState.currentTurnIndex = roomState.firstPlayerIndex;
+        roomState.board = createEmptyBoard();
+        roomState.lastMove = null;
+        roomState.winningCells = [];
+        roomState.status = 'playing';
+        roomState.turnStartedAt = Date.now();
+        roomState.roundEndAt = 0;
 
-      hideWinBanner();
-      updatePlayersGridLayout();
-      renderPlayerCards();
-      updateSkipButtonState();
-      startTurnTimerFromTimestamp(roomState.turnStartedAt);
-      drawBoard();
-      await syncRoomToCloud();
+        board = roomState.board;
+        players = assignSuits(roomState.players);
+        currentTurnIndex = roomState.currentTurnIndex;
+        lastMove = null;
+        winningCells = [];
+        isRoundEnding = false;
+
+        hideWinBanner();
+        updatePlayersGridLayout();
+        renderPlayerCards();
+        updateSkipButtonState();
+        startTurnTimerFromTimestamp(roomState.turnStartedAt);
+        drawBoard();
+      } finally {
+        isStartingNextRound = false;
+      }
     }
 
     function hideWinBanner() {
@@ -1385,7 +1482,6 @@
       }
     });
 
-    // ==================== VẼ BÀN CỜ CANVAS 30x30 ====================
     function resizeCanvas() {
       if (!canvas.parentElement) return;
       const rect = canvas.parentElement.getBoundingClientRect();
@@ -1452,21 +1548,18 @@
       ctx.fillStyle = '#FFFFFF';
       ctx.fillRect(0, 0, total, total);
 
-      // Tô sáng 5 ô thắng
       if (winningCells.length > 0 && board[winningCells[0].r]) {
         const winner = players[board[winningCells[0].r][winningCells[0].c]];
         ctx.fillStyle = winner ? winner.suit.softBg : '#FEF3C7';
         winningCells.forEach(({ r, c }) => ctx.fillRect(c * cell, r * cell, cell, cell));
       }
 
-      // Đánh dấu nhẹ ô nước vừa đi
       if (lastMove && winningCells.length === 0) {
         const p = players[lastMove.playerIndex];
         ctx.fillStyle = p ? p.suit.softBg : '#F1F5F9';
         ctx.fillRect(lastMove.c * cell, lastMove.r * cell, cell, cell);
       }
 
-      // Đường kẻ lưới mảnh sắc nét
       ctx.beginPath();
       ctx.strokeStyle = '#E2E8F0';
       ctx.lineWidth = Math.max(0.75, Math.min(1.2, view.scale));
@@ -1479,12 +1572,10 @@
       }
       ctx.stroke();
 
-      // Viền ngoài bàn cờ
       ctx.strokeStyle = '#CBD5E1';
       ctx.lineWidth = 1.5;
       ctx.strokeRect(0, 0, total, total);
 
-      // Chấm nhỏ tâm bàn cờ
       const centerPos = Math.floor(BOARD_SIZE / 2);
       if (board[centerPos]?.[centerPos] === null) {
         ctx.fillStyle = '#CBD5E1';
@@ -1493,7 +1584,6 @@
         ctx.fill();
       }
 
-      // Hiệu ứng hover sáng ô + xem trước mờ quân bài của người đang đến lượt
       if (!isRoundEnding && canControlCurrentTurn() && hoverCell && hoverCell.r >= 0 && hoverCell.r < BOARD_SIZE && hoverCell.c >= 0 && hoverCell.c < BOARD_SIZE) {
         if (board[hoverCell.r][hoverCell.c] === null) {
           const activePlayer = players[currentTurnIndex];
@@ -1518,7 +1608,6 @@
         }
       }
 
-      // Viền nổi bật nước vừa đi
       if (lastMove) {
         const p = players[lastMove.playerIndex];
         ctx.strokeStyle = p ? p.suit.color : '#64748B';
@@ -1527,7 +1616,6 @@
         ctx.strokeRect(lastMove.c * cell + pad, lastMove.r * cell + pad, cell - pad * 2, cell - pad * 2);
       }
 
-      // Viền nổi bật 5 quân thắng
       if (winningCells.length > 0 && board[winningCells[0].r]) {
         const winner = players[board[winningCells[0].r][winningCells[0].c]];
         ctx.strokeStyle = winner ? winner.suit.color : '#F59E0B';
@@ -1538,7 +1626,6 @@
         });
       }
 
-      // Vẽ các quân bài ♥ ♦ ♠ ♣
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.font = `700 ${Math.max(12, Math.floor(cell * 0.66))}px "Segoe UI Symbol", "Apple Color Emoji", "Inter", sans-serif`;
@@ -1557,7 +1644,6 @@
       ctx.restore();
     }
 
-    // ==================== SỰ KIỆN PAN / ZOOM / HOVER / CLICK ====================
     function screenToCell(clientX, clientY) {
       const rect = canvas.getBoundingClientRect();
       const x = clientX - rect.left;
@@ -1629,7 +1715,7 @@
     });
 
     canvas.addEventListener('pointerleave', () => {
-      if (hoverCell) {
+      if (pointerState.pointers.size === 0 && hoverCell) {
         hoverCell = null;
         drawBoard();
       }
@@ -1649,6 +1735,9 @@
         if (pointerState.movedDist < 8) {
           const { r, c } = screenToCell(e.clientX, e.clientY);
           placeMove(r, c);
+        } else {
+          hoverCell = null;
+          drawBoard();
         }
       }
     }
@@ -1674,15 +1763,15 @@
       if (!gameScreen.classList.contains('hidden')) resizeCanvas();
     });
 
-    // ==================== KHỞI TẠO BAN ĐẦU ====================
     board = createEmptyBoard();
     renderMyAvatarPreview();
 
-    // Tự động điền mã phòng nếu mở bằng link mời ?room=MÃ
     const urlParams = new URLSearchParams(window.location.search);
     const roomParam = urlParams.get('room');
     if (roomParam) {
-      joinCodeInput.value = roomParam.trim().toUpperCase().slice(0, 6);
+      const cleanCode = roomParam.trim().toUpperCase().slice(0, 6);
+      joinCodeInput.value = cleanCode;
+      joinRoomByCode(cleanCode, true);
     }
 
     showScreen('lobby');
