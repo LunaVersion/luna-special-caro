@@ -42,12 +42,16 @@
       width: 100%;
       height: 100%;
       background-color: #ffffff;
-      cursor: pointer;
+      cursor: crosshair;
       touch-action: none;
     }
 
     #caroCanvas.is-dragging {
       cursor: grabbing;
+    }
+
+    #caroCanvas.is-locked {
+      cursor: not-allowed;
     }
 
     .progress-ring-circle {
@@ -569,7 +573,6 @@
     let turnRemaining = TURN_DURATION;
     let timerInterval = null;
     let nextRoundInterval = null;
-    let nextRoundCountdown = NEXT_ROUND_SECONDS;
 
     const view = {
       width: 800,
@@ -588,6 +591,9 @@
       startY: 0,
       lastX: 0,
       lastY: 0,
+      downClientX: 0,
+      downClientY: 0,
+      downCell: null,
       movedDist: 0,
       lastPinchDist: null
     };
@@ -729,10 +735,19 @@
       return playing.length > 0 && playing[0].id === myId;
     }
 
+    function updateCanvasCursorState() {
+      if (canvas.classList.contains('is-dragging')) {
+        canvas.classList.remove('is-locked');
+        return;
+      }
+      canvas.classList.toggle('is-locked', !canControlCurrentTurn());
+    }
+
     function updateSkipButtonState() {
       const canAct = canControlCurrentTurn();
       skipTurnBtn.disabled = !canAct;
       skipTurnBtn.title = canAct ? 'Bỏ lượt hiện tại' : 'Chỉ người đang đến lượt mới có thể bỏ lượt';
+      updateCanvasCursorState();
     }
 
     window.addEventListener('luna-cloud-status', (e) => {
@@ -795,6 +810,7 @@
       }
 
       isRoundEnding = data.status === 'round_end';
+      hoverCell = null;
       updatePlayersGridLayout();
       renderPlayerCards();
       updateSkipButtonState();
@@ -1056,6 +1072,7 @@
       isRoundEnding = false;
       winningCells = [];
       lastMove = null;
+      hoverCell = null;
 
       showScreen('game');
       roomCodeBadge.textContent = roomState.code;
@@ -1276,6 +1293,7 @@
         currentTurnIndex = (currentTurnIndex + 1) % players.length;
         roomState.currentTurnIndex = currentTurnIndex;
         roomState.turnStartedAt = Date.now();
+        hoverCell = null;
         renderPlayerCards();
         updateSkipButtonState();
         startTurnTimerFromTimestamp(roomState.turnStartedAt);
@@ -1351,6 +1369,7 @@
         roomState.board = board;
         lastMove = { r, c, playerIndex: currentTurnIndex };
         roomState.lastMove = lastMove;
+        hoverCell = null;
 
         const winLine = checkWinOnBoard(board, r, c, currentTurnIndex);
         if (winLine) {
@@ -1459,6 +1478,7 @@
         currentTurnIndex = roomState.currentTurnIndex;
         lastMove = null;
         winningCells = [];
+        hoverCell = null;
         isRoundEnding = false;
 
         hideWinBanner();
@@ -1644,19 +1664,25 @@
       ctx.restore();
     }
 
-    function screenToCell(clientX, clientY) {
+    function eventToCanvasPoint(e) {
       const rect = canvas.getBoundingClientRect();
-      const x = clientX - rect.left;
-      const y = clientY - rect.top;
-      const cell = CELL_BASE * view.scale;
       return {
-        r: Math.floor((y - view.offsetY) / cell),
-        c: Math.floor((x - view.offsetX) / cell)
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top
       };
     }
 
+    function pointToCell(x, y) {
+      const cell = CELL_BASE * view.scale;
+      const c = Math.floor((x - view.offsetX) / cell);
+      const r = Math.floor((y - view.offsetY) / cell);
+      if (r < 0 || r >= BOARD_SIZE || c < 0 || c >= BOARD_SIZE) return null;
+      return { r, c };
+    }
+
     canvas.addEventListener('pointerdown', (e) => {
-      canvas.setPointerCapture(e.pointerId);
+      if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+
       pointerState.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
 
       if (pointerState.pointers.size === 1) {
@@ -1665,20 +1691,40 @@
         pointerState.startY = e.clientY;
         pointerState.lastX = e.clientX;
         pointerState.lastY = e.clientY;
+        pointerState.downClientX = e.clientX;
+        pointerState.downClientY = e.clientY;
         pointerState.movedDist = 0;
         pointerState.lastPinchDist = null;
+
+        const pt = eventToCanvasPoint(e);
+        pointerState.downCell = pointToCell(pt.x, pt.y);
       } else if (pointerState.pointers.size === 2) {
+        pointerState.downCell = null;
         const pts = Array.from(pointerState.pointers.values());
         pointerState.lastPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
       }
     });
 
     canvas.addEventListener('pointermove', (e) => {
-      if (pointerState.pointers.size === 0 || !pointerState.pointers.has(e.pointerId)) {
+      if (pointerState.pointers.size === 0) {
+        if (!canControlCurrentTurn()) {
+          if (hoverCell) {
+            hoverCell = null;
+            drawBoard();
+          }
+          return;
+        }
+        const pt = eventToCanvasPoint(e);
+        const nextHover = pointToCell(pt.x, pt.y);
+        const changed = (hoverCell?.r !== nextHover?.r) || (hoverCell?.c !== nextHover?.c);
+        hoverCell = nextHover;
+        if (changed) drawBoard();
         return;
       }
+
+      if (!pointerState.pointers.has(e.pointerId)) return;
       pointerState.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    
+
       if (pointerState.pointers.size === 2) {
         const pts = Array.from(pointerState.pointers.values());
         const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
@@ -1692,39 +1738,57 @@
         }
         pointerState.lastPinchDist = dist;
         pointerState.movedDist = 999;
+        pointerState.downCell = null;
         return;
       }
-    
+
       if (!pointerState.active) return;
       const dx = e.clientX - pointerState.lastX;
       const dy = e.clientY - pointerState.lastY;
       pointerState.movedDist += Math.hypot(dx, dy);
       pointerState.lastX = e.clientX;
       pointerState.lastY = e.clientY;
-    
+
       if (pointerState.movedDist >= 8) {
         canvas.classList.add('is-dragging');
+        updateCanvasCursorState();
+        pointerState.downCell = null;
+        hoverCell = null;
       }
-    
+
       view.offsetX += dx;
       view.offsetY += dy;
       drawBoard();
     });
-    
+
+    canvas.addEventListener('pointerleave', () => {
+      if (pointerState.pointers.size === 0 && hoverCell) {
+        hoverCell = null;
+        drawBoard();
+      }
+    });
+
     function handlePointerEnd(e) {
       const wasSingle = pointerState.pointers.size === 1;
+      const capturedCell = pointerState.downCell;
+      const dragDist = Math.hypot(e.clientX - pointerState.downClientX, e.clientY - pointerState.downClientY);
+
       pointerState.pointers.delete(e.pointerId);
+      pointerState.downCell = null;
       canvas.classList.remove('is-dragging');
-    
+      updateCanvasCursorState();
+
       if (pointerState.pointers.size < 2) {
         pointerState.lastPinchDist = null;
       }
-    
+
       if (wasSingle && pointerState.active) {
         pointerState.active = false;
-        if (pointerState.movedDist < 8) {
-          const { r, c } = screenToCell(e.clientX, e.clientY);
-          placeMove(r, c);
+        if (pointerState.movedDist < 8 && dragDist < 8) {
+          const target = capturedCell || pointToCell(eventToCanvasPoint(e).x, eventToCanvasPoint(e).y);
+          if (target) {
+            placeMove(target.r, target.c);
+          }
         }
       }
     }
@@ -1745,6 +1809,13 @@
       if (lastMove) focusOnCell(lastMove.r, lastMove.c);
       else centerBoard(false);
     });
+
+    const canvasResizeObserver = new ResizeObserver(() => {
+      if (!gameScreen.classList.contains('hidden')) resizeCanvas();
+    });
+    if (canvas.parentElement) {
+      canvasResizeObserver.observe(canvas.parentElement);
+    }
 
     window.addEventListener('resize', () => {
       if (!gameScreen.classList.contains('hidden')) resizeCanvas();
