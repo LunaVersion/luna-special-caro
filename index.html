@@ -1785,8 +1785,9 @@
       if (wasSingle && pointerState.active) {
         pointerState.active = false;
         if (pointerState.movedDist < 8 && dragDist < 8) {
-          const target = capturedCell || pointToCell(eventToCanvasPoint(e).x, eventToCanvasPoint(e).y);
-          if (target) {
+          const liveCell = pointToCell(eventToCanvasPoint(e).x, eventToCanvasPoint(e).y);
+          const target = liveCell || capturedCell;
+          if (target && board[target.r]?.[target.c] === null) {
             placeMove(target.r, target.c);
           }
         }
@@ -1810,8 +1811,15 @@
       else centerBoard(false);
     });
 
-    const canvasResizeObserver = new ResizeObserver(() => {
-      if (!gameScreen.classList.contains('hidden')) resizeCanvas();
+    let lastCanvasW = 0, lastCanvasH = 0;
+    const canvasResizeObserver = new ResizeObserver((entries) => {
+      if (gameScreen.classList.contains('hidden')) return;
+      const cr = entries[0]?.contentRect;
+      if (!cr) return;
+      if (Math.abs(cr.width - lastCanvasW) < 1 && Math.abs(cr.height - lastCanvasH) < 1) return;
+      lastCanvasW = cr.width;
+      lastCanvasH = cr.height;
+      resizeCanvas();
     });
     if (canvas.parentElement) {
       canvasResizeObserver.observe(canvas.parentElement);
